@@ -751,3 +751,111 @@ button:hover {
   background-color: #0097a7;
   transform: scale(1.1);
 }
+
+.bias-meter {
+  --bias-color: #71947a;
+  --bias-angle: -60deg;
+
+  box-sizing: border-box;
+  width: calc(100% - 24px);
+  max-width: 310px;
+  margin: 24px auto;
+  padding: 20px;
+
+  border: 1px solid rgba(128, 128, 128, 0.25);
+  border-radius: 8px;
+
+  background: transparent;
+  color: inherit;
+  text-align: center;
+  font-family: inherit;
+}
+
+.bias-eyebrow {
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+.bias-meter h3 {
+  font-family: Georgia, serif;
+  font-size: 22px;
+  font-weight: 500;
+  margin: 6px 0 12px;
+}
+
+.bias-gauge {
+  display: block;
+  width: 100%;
+  max-width: 210px;
+  margin: 0 auto;
+  overflow: visible;
+}
+
+.bias-gauge path {
+  fill: none;
+  stroke-width: 13;
+}
+
+.bias-gauge text {
+  fill: currentColor;
+  font-size: 9px;
+  text-anchor: middle;
+}
+
+.bias-needle {
+  transform-origin: 120px 110px;
+  transform: rotate(var(--bias-angle));
+  transition: transform 0.6s ease;
+}
+
+.bias-status {
+  color: var(--bias-color);
+  font-size: 19px;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+.bias-description {
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 8px 0 16px;
+  opacity: 0.85;
+}
+
+.bias-footer {
+  border-top: 1px solid rgba(128, 128, 128, 0.2);
+  padding-top: 10px;
+  font-size: 10px;
+  opacity: 0.6;
+}
+
+/* Bias levels */
+
+.bias-meter[data-bias="biased"] {
+  --bias-angle: -60deg;
+  --bias-color: #71947a;
+}
+
+.bias-meter[data-bias="moderate"] {
+  --bias-angle: 0deg;
+  --bias-color: #c5a052;
+}
+
+.bias-meter[data-bias="neutral"] {
+  --bias-angle: 60deg;
+  --bias-color: #b86d66;
+}
+
+[data-bias="biased"] .bias-status::after {
+  content: "Biased";
+}
+
+[data-bias="moderate"] .bias-status::after {
+  content: "Moderately Biased";
+}
+
+[data-bias="neutral"] .bias-status::after {
+  content: "Neutral";
+}
